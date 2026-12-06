@@ -1,78 +1,94 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lens Studio — Fotografia</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<style>body{font-family:Inter,system-ui,sans-serif}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lens Studio — Fotografia</title>
+  <meta name="description" content="Lens Studio — portret, reportaż i fotografia produktowa. Naturalne światło i emocje.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>body{font-family:Inter,system-ui,sans-serif}</style>
 </head>
-<body class="bg-zinc-950 text-zinc-100">
-<header class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur border-b border-zinc-800">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="#" class="text-lg font-semibold tracking-widest">LENS<span class="text-amber-400"> STUDIO</span></a>
-    <nav class="hidden md:flex gap-6 text-sm text-zinc-400">
-      <a href="#portfolio" class="hover:text-white">Portfolio</a>
-      <a href="#oferta" class="hover:text-white">Pakiety</a>
-      <a href="#kontakt" class="bg-amber-400 text-zinc-950 px-4 py-2 rounded-full font-medium">Umów sesję</a>
-    </nav>
-  </div>
-</header>
-
-<section class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-  <div>
-    <p class="text-amber-400 text-xs tracking-[0.3em] uppercase mb-4">Portret · Reportaż · Produkt</p>
-    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">Światło.<br>Emocje.<br>Kadry.</h1>
-    <p class="text-zinc-400 mb-8">Fotografuję ludzi, marki i wydarzenia. Naturalne światło i kolor, do którego chce się wracać.</p>
-    <a href="#portfolio" class="inline-block bg-amber-400 text-zinc-950 px-6 py-3 rounded-full font-medium">Zobacz portfolio</a>
-  </div>
-  <div class="grid grid-cols-2 gap-4">
-    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
-    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=500&q=80" class="rounded-2xl aspect-[3/4] object-cover mt-8" alt="" />
-  </div>
-</section>
-
-<section id="portfolio" class="max-w-6xl mx-auto px-6 py-16">
-  <h2 class="text-3xl font-bold mb-8">Wybrane kadry</h2>
-  <div class="grid md:grid-cols-3 gap-4">
-    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
-    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
-    <img src="https://images.unsplash.com/photo-1587987746776-302404b98970?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
-  </div>
-</section>
-
-<section id="oferta" class="max-w-6xl mx-auto px-6 py-16">
-  <h2 class="text-3xl font-bold mb-8">Pakiety</h2>
-  <div class="grid md:grid-cols-3 gap-6">
-    <div class="border border-zinc-800 rounded-2xl p-6">
-      <h3 class="font-medium mb-2">Portret</h3>
-      <div class="text-3xl text-amber-400 font-bold mb-4">550 zł</div>
-      <p class="text-sm text-zinc-400">1,5 h · 15 zdjęć · studio lub plener</p>
+<body class="bg-zinc-950 text-zinc-100 antialiased" x-data="{ sent: false }">
+  <header class="fixed top-0 inset-x-0 z-50 bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-800/50">
+    <div class="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between">
+      <a href="#" class="text-lg font-semibold tracking-[0.2em]">LENS<span class="text-amber-400"> STUDIO</span></a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <a href="#work" class="hover:text-white transition">Portfolio</a>
+        <a href="#packages" class="hover:text-white transition">Pakiety</a>
+        <a href="#contact" class="bg-amber-400 text-zinc-950 px-5 py-2 rounded-full font-medium hover:bg-amber-300 transition">Umów sesję</a>
+      </nav>
     </div>
-    <div class="border border-amber-400 rounded-2xl p-6">
-      <h3 class="font-medium mb-2">Reportaż</h3>
-      <div class="text-3xl text-amber-400 font-bold mb-4">1 400 zł</div>
-      <p class="text-sm text-zinc-400">Do 5 h · 150+ kadrów · licencja</p>
-    </div>
-    <div class="border border-zinc-800 rounded-2xl p-6">
-      <h3 class="font-medium mb-2">Produkt</h3>
-      <div class="text-3xl text-amber-400 font-bold mb-4">950 zł</div>
-      <p class="text-sm text-zinc-400">20 ujęć · e-commerce + social</p>
-    </div>
-  </div>
-</section>
+  </header>
 
-<section id="kontakt" class="max-w-2xl mx-auto px-6 py-20 text-center">
-  <h2 class="text-3xl font-bold mb-4">Umów sesję</h2>
-  <p class="text-zinc-400 mb-8">Studio: ul. Inżynierska 4, Warszawa<br>hej@lensstudio.pl</p>
-  <form class="space-y-3" onsubmit="event.preventDefault(); alert('Zapytanie wysłane (demo)'); this.reset();">
-    <input required placeholder="Imię" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3" />
-    <input required type="email" placeholder="E-mail" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3" />
-    <button class="w-full bg-amber-400 text-zinc-950 py-3 rounded-xl font-medium">Wyślij</button>
-  </form>
-</section>
+  <!-- Hero -->
+  <section class="pt-32 pb-24 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <p class="text-amber-400 text-xs tracking-[0.3em] uppercase mb-6">Portret · Reportaż · Produkt</p>
+      <h1 class="text-6xl md:text-7xl font-semibold leading-none mb-6">Światło.<br>Emocje.<br>Kadry.</h1>
+      <p class="text-xl text-zinc-400 max-w-md mb-10">Fotografuję ludzi, marki i wydarzenia. Naturalne światło i kolor, do którego chce się wracać.</p>
+      <a href="#work" class="inline-flex items-center gap-2 bg-amber-400 text-zinc-950 px-8 py-4 rounded-full font-medium hover:bg-amber-300 transition">Zobacz portfolio</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80" class="rounded-2xl aspect-[3/4] object-cover mt-12" alt="">
+    </div>
+  </section>
 
-<footer class="border-t border-zinc-800 text-center text-zinc-500 text-sm py-10">© 2026 Lens Studio · Portfolio</footer>
+  <!-- Work -->
+  <section id="work" class="py-24 max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-semibold mb-12">Wybrane kadry</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="overflow-hidden rounded-2xl group">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-700" alt="">
+      </div>
+      <div class="overflow-hidden rounded-2xl group">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-700" alt="">
+      </div>
+      <div class="overflow-hidden rounded-2xl group">
+        <img src="https://images.unsplash.com/photo-1587987746776-302404b98970?auto=format&fit=crop&w=800&q=80" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition duration-700" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="py-24 max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-semibold mb-12 text-center">Pakiety</h2>
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="border border-zinc-800 rounded-2xl p-8 hover:border-zinc-600 transition">
+        <h3 class="text-xl font-medium mb-2">Portret</h3>
+        <div class="text-4xl text-amber-400 font-semibold mb-4">550 zł</div>
+        <p class="text-zinc-400 text-sm">1,5 h · 15 zdjęć · studio lub plener</p>
+      </div>
+      <div class="border-2 border-amber-400 rounded-2xl p-8 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-400 text-zinc-950 text-xs px-3 py-1 rounded-full font-medium">Popularny</div>
+        <h3 class="text-xl font-medium mb-2">Reportaż</h3>
+        <div class="text-4xl text-amber-400 font-semibold mb-4">1 400 zł</div>
+        <p class="text-zinc-400 text-sm">Do 5 h · 150+ kadrów · licencja</p>
+      </div>
+      <div class="border border-zinc-800 rounded-2xl p-8 hover:border-zinc-600 transition">
+        <h3 class="text-xl font-medium mb-2">Produkt</h3>
+        <div class="text-4xl text-amber-400 font-semibold mb-4">950 zł</div>
+        <p class="text-zinc-400 text-sm">20 ujęć · e-commerce + social</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 max-w-xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-semibold mb-4">Umów sesję</h2>
+    <p class="text-zinc-400 mb-10">Studio: ul. Inżynierska 4, Warszawa<br>hej@lensstudio.pl</p>
+    <form @submit.prevent="sent = true" class="space-y-4 text-left" x-show="!sent">
+      <input required placeholder="Imię" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3.5 focus:outline-none focus:border-amber-400">
+      <input required type="email" placeholder="E-mail" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3.5 focus:outline-none focus:border-amber-400">
+      <button type="submit" class="w-full bg-amber-400 text-zinc-950 py-4 rounded-xl font-medium hover:bg-amber-300 transition">Wyślij zapytanie</button>
+    </form>
+    <div x-show="sent" class="py-8 text-amber-400">Dziękujemy! Odezwiemy się wkrótce.</div>
+  </section>
+
+  <footer class="border-t border-zinc-800 py-12 text-center text-sm text-zinc-500">
+    © 2026 Lens Studio · Portfolio Adriana Pietrygi
+  </footer>
 </body>
 </html>
