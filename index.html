@@ -3,429 +3,76 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lens Studio — Portfolio fotograficzne · Portret, Reportaż, Produkt</title>
-<meta name="description" content="Lens Studio — autorska fotografia portretowa, reportażowa i produktowa. Studio w Warszawie i sesje wyjazdowe w całej Polsce." />
-<style>
-  :root {
-    --bg: #0c0c0e;
-    --panel: #151519;
-    --border: #26262d;
-    --text: #f3f3f6;
-    --muted: #9898a4;
-    --accent: #e8b04b;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
-
-  header {
-    position: sticky; top: 0; z-index: 40;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 36px; background: rgba(12,12,14,.86); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { font-weight: 800; font-size: 18px; letter-spacing: .06em; text-decoration: none; color: var(--text); }
-  .logo span { color: var(--accent); }
-  nav { display: flex; gap: 26px; align-items: center; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: .15s; }
-  nav a:hover { color: var(--text); }
-  .nav-cta {
-    background: var(--accent); color: #141414 !important; font-weight: 700;
-    padding: 9px 18px; border-radius: 999px;
-  }
-
-  /* HERO */
-  .hero {
-    max-width: 1180px; margin: 0 auto; padding: 64px 24px 48px;
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center;
-  }
-  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
-  .hero h1 { font-size: clamp(40px, 6.2vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin: 16px 0 18px; }
-  .hero p { color: var(--muted); max-width: 480px; font-size: 16px; margin-bottom: 28px; }
-  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; background: var(--accent); color: #141414; text-decoration: none;
-    padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; transition: .2s;
-  }
-  .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--accent); }
-  .hero-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .hero-collage img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; border: 1px solid var(--border); }
-  .hero-collage img:last-child { margin-top: 32px; }
-
-  section { max-width: 1180px; margin: 0 auto; padding: 72px 24px; }
-  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; margin: 10px 0 10px; }
-  .lead { color: var(--muted); max-width: 540px; font-size: 15px; }
-
-  /* FILTERS + GALLERY */
-  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 28px; }
-  .filters button {
-    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
-    padding: 9px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s;
-  }
-  .filters button:hover { color: var(--text); border-color: var(--accent); }
-  .filters button.on { background: var(--accent); border-color: var(--accent); color: #141414; }
-
-  .grid { columns: 3; column-gap: 16px; }
-  .shot {
-    break-inside: avoid; margin-bottom: 16px; border-radius: 16px; overflow: hidden;
-    position: relative; cursor: pointer; border: 1px solid var(--border); background: var(--panel);
-  }
-  .shot img { width: 100%; display: block; transition: transform .45s ease; }
-  .shot:hover img { transform: scale(1.04); }
-  .shot-cap {
-    position: absolute; inset: auto 0 0 0; padding: 28px 16px 14px;
-    background: linear-gradient(transparent, rgba(0,0,0,.85));
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 8px;
-    opacity: 0; transition: opacity .25s;
-  }
-  .shot:hover .shot-cap { opacity: 1; }
-  .shot-cap b { font-size: 14px; display: block; }
-  .shot-cap small { color: #ccc; font-size: 11px; }
-  .shot-tag {
-    background: rgba(232,176,75,.2); color: var(--accent); border: 1px solid rgba(232,176,75,.4);
-    font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 600;
-  }
-
-  /* ABOUT */
-  .about {
-    display: grid; grid-template-columns: .9fr 1.2fr; gap: 44px; align-items: center;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 40px;
-  }
-  .about img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; }
-  .about p { color: var(--muted); margin-top: 14px; font-size: 15px; }
-  .gear { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-  .gear span {
-    font-size: 12px; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; color: var(--text);
-  }
-
-  /* OFFER */
-  .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
-    padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: .22s;
-  }
-  .card:hover { border-color: var(--accent); transform: translateY(-4px); }
-  .card.feat { border-color: var(--accent); box-shadow: 0 0 40px -14px rgba(232,176,75,.3); }
-  .card h3 { font-size: 19px; }
-  .card .price { color: var(--accent); font-weight: 800; font-size: 28px; }
-  .card ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 14px; flex: 1; margin: 6px 0 12px; }
-  .card li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
-
-  /* CONTACT */
-  .contact-box {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 40px;
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px;
-  }
-  form.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  form.cform .full { grid-column: 1 / -1; }
-  form.cform input, form.cform select, form.cform textarea {
-    width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
-    background: var(--bg); color: var(--text); font: inherit; font-size: 14px; outline: none;
-  }
-  form.cform input:focus, form.cform textarea:focus, form.cform select:focus { border-color: var(--accent); }
-
-  /* LIGHTBOX */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 100; display: none; place-items: center;
-    background: rgba(0,0,0,.92); backdrop-filter: blur(8px); padding: 24px;
-  }
-  .lightbox.open { display: grid; }
-  .lb-inner { max-width: min(920px, 94vw); text-align: center; }
-  .lb-inner img { max-height: 76vh; max-width: 100%; border-radius: 14px; display: block; margin: 0 auto; }
-  .lb-meta { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: 13px; }
-  .lb-meta b { color: var(--text); font-size: 15px; }
-  .lb-close {
-    position: absolute; top: 22px; right: 28px; font-size: 28px; color: #fff;
-    background: none; border: none; cursor: pointer;
-  }
-
-  footer { border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: 13px; padding: 40px 24px; }
-
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 90px);
-    background: var(--accent); color: #141414; font-weight: 700; padding: 12px 24px; border-radius: 999px;
-    font-size: 14px; transition: transform .3s; z-index: 110;
-  }
-  .toast.show { transform: translate(-50%, 0); }
-
-  @media (max-width: 900px) {
-    .hero, .about, .offer-grid, .contact-box { grid-template-columns: 1fr; }
-    .grid { columns: 2; }
-    nav a:not(.nav-cta) { display: none; }
-  }
-  @media (max-width: 540px) {
-    .grid { columns: 1; }
-    form.cform { grid-template-columns: 1fr; }
-  }
-</style>
+<title>Lens Studio — Fotografia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
 </head>
-<body>
-
-<header>
-  <a href="#" class="logo">LENS<span> STUDIO</span></a>
-  <nav>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#o-mnie">O mnie</a>
-    <a href="#oferta">Pakiety</a>
-    <a href="#rezerwacja" class="nav-cta">Umów sesję</a>
-  </nav>
+<body class="bg-zinc-950 text-zinc-100">
+<header class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur border-b border-zinc-800">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="text-lg font-semibold tracking-widest">LENS<span class="text-amber-400"> STUDIO</span></a>
+    <nav class="hidden md:flex gap-6 text-sm text-zinc-400">
+      <a href="#portfolio" class="hover:text-white">Portfolio</a>
+      <a href="#oferta" class="hover:text-white">Pakiety</a>
+      <a href="#kontakt" class="bg-amber-400 text-zinc-950 px-4 py-2 rounded-full font-medium">Umów sesję</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
+<section class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
   <div>
-    <p class="eyebrow">Fotografia · Portret · Reportaż · Produkt</p>
-    <h1>Światło.<br />Emocje.<br />Kadry.</h1>
-    <p>Fotografuję ludzi, marki i wydarzenia. Naturalne światło, dopracowany kolor i kadry, do których chce się wracać po latach.</p>
-    <div class="hero-btns">
-      <a class="btn" href="#portfolio">Zobacz portfolio ↓</a>
-      <a class="btn btn-ghost" href="#oferta">Sprawdź pakiety</a>
-    </div>
+    <p class="text-amber-400 text-xs tracking-[0.3em] uppercase mb-4">Portret · Reportaż · Produkt</p>
+    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">Światło.<br>Emocje.<br>Kadry.</h1>
+    <p class="text-zinc-400 mb-8">Fotografuję ludzi, marki i wydarzenia. Naturalne światło i kolor, do którego chce się wracać.</p>
+    <a href="#portfolio" class="inline-block bg-amber-400 text-zinc-950 px-6 py-3 rounded-full font-medium">Zobacz portfolio</a>
   </div>
-  <div class="hero-collage">
-    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Portret studyjny" />
-    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" alt="Reportaż koncertowy" />
+  <div class="grid grid-cols-2 gap-4">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
+    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=500&q=80" class="rounded-2xl aspect-[3/4] object-cover mt-8" alt="" />
   </div>
-</div>
-
-<section id="portfolio">
-  <p class="eyebrow">Wybrane kadry</p>
-  <h2>Portfolio</h2>
-  <p class="lead">Kliknij dowolne zdjęcie, aby otworzyć pełny kadr wraz z parametrami ekspozycji.</p>
-
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">Wszystkie (9)</button>
-    <button data-f="portret">Portret</button>
-    <button data-f="reportaż">Reportaż &amp; Miasto</button>
-    <button data-f="produkt">Produkt &amp; Editorial</button>
-  </div>
-
-  <div class="grid" id="grid"></div>
 </section>
 
-<section id="o-mnie">
-  <div class="about">
-    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80" alt="Fotograf w studio" loading="lazy" />
-    <div>
-      <p class="eyebrow">Za obiektywem</p>
-      <h2>Cześć, tu Kamil — fotograf z Warszawy</h2>
-      <p>Od 7 lat pracuję z klientami indywidualnymi, redakcjami i markami modowymi. Prowadzę dzienne studio na Pradze (110 m², cyklorama, pełny zestaw lamp Profoto), ale równie chętnie wyjeżdżam w plener.</p>
-      <p>Na sesji dbam o luźną atmosferę — większość osób, które fotografuję, mówi na wejściu „nie umiem pozować”. Po kwadransie nikt już o tym nie pamięta.</p>
-      <div class="gear">
-        <span>📷 Sony A7R V</span>
-        <span>🎞️ Leica M6 (35 mm)</span>
-        <span>🔭 35mm f/1.4 GM · 85mm f/1.4</span>
-        <span>💡 Profoto B10X</span>
-      </div>
+<section id="portfolio" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-bold mb-8">Wybrane kadry</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
+    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
+    <img src="https://images.unsplash.com/photo-1587987746776-302404b98970?auto=format&fit=crop&w=600&q=80" class="rounded-2xl aspect-[3/4] object-cover" alt="" />
+  </div>
+</section>
+
+<section id="oferta" class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-bold mb-8">Pakiety</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="border border-zinc-800 rounded-2xl p-6">
+      <h3 class="font-medium mb-2">Portret</h3>
+      <div class="text-3xl text-amber-400 font-bold mb-4">550 zł</div>
+      <p class="text-sm text-zinc-400">1,5 h · 15 zdjęć · studio lub plener</p>
+    </div>
+    <div class="border border-amber-400 rounded-2xl p-6">
+      <h3 class="font-medium mb-2">Reportaż</h3>
+      <div class="text-3xl text-amber-400 font-bold mb-4">1 400 zł</div>
+      <p class="text-sm text-zinc-400">Do 5 h · 150+ kadrów · licencja</p>
+    </div>
+    <div class="border border-zinc-800 rounded-2xl p-6">
+      <h3 class="font-medium mb-2">Produkt</h3>
+      <div class="text-3xl text-amber-400 font-bold mb-4">950 zł</div>
+      <p class="text-sm text-zinc-400">20 ujęć · e-commerce + social</p>
     </div>
   </div>
 </section>
 
-<section id="oferta">
-  <p class="eyebrow">Cennik</p>
-  <h2>Pakiety zdjęciowe</h2>
-  <p class="lead">Każdy pakiet zawiera selekcję, autorski retusz i prywatną galerię online do pobrania w pełnej rozdzielczości.</p>
-
-  <div class="offer-grid">
-    <div class="card">
-      <h3>Sesja portretowa / wizerunkowa</h3>
-      <div class="price">550 zł</div>
-      <ul>
-        <li>1,5 godziny w studio lub plenerze</li>
-        <li>15 wyretuszowanych zdjęć</li>
-        <li>2–3 zmiany stylizacji</li>
-        <li>Gotowe zdjęcia w 5 dni roboczych</li>
-      </ul>
-      <button class="btn btn-ghost pick-pack" data-pack="Sesja portretowa (550 zł)">Wybierz pakiet</button>
-    </div>
-
-    <div class="card feat">
-      <h3>Reportaż eventowy / koncert</h3>
-      <div class="price">1 400 zł</div>
-      <ul>
-        <li>Do 5 godzin obecności na wydarzeniu</li>
-        <li>Minimum 150 obrobionych kadrów</li>
-        <li>15 zdjęć prasowych w 24h po evencie</li>
-        <li>Pełna licencja do social media i PR</li>
-      </ul>
-      <button class="btn pick-pack" data-pack="Reportaż eventowy (1 400 zł)">Wybierz pakiet</button>
-    </div>
-
-    <div class="card">
-      <h3>Sesja produktowa / lookbook</h3>
-      <div class="price">950 zł</div>
-      <ul>
-        <li>20 ujęć aranżowanych lub packshotów</li>
-        <li>Dobór teł, rekwizytów i oświetlenia</li>
-        <li>Pliki pod e-commerce + social media</li>
-        <li>Wycena stałej współpracy dla marek</li>
-      </ul>
-      <button class="btn btn-ghost pick-pack" data-pack="Sesja produktowa (950 zł)">Wybierz pakiet</button>
-    </div>
-  </div>
+<section id="kontakt" class="max-w-2xl mx-auto px-6 py-20 text-center">
+  <h2 class="text-3xl font-bold mb-4">Umów sesję</h2>
+  <p class="text-zinc-400 mb-8">Studio: ul. Inżynierska 4, Warszawa<br>hej@lensstudio.pl</p>
+  <form class="space-y-3" onsubmit="event.preventDefault(); alert('Zapytanie wysłane (demo)'); this.reset();">
+    <input required placeholder="Imię" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3" />
+    <input required type="email" placeholder="E-mail" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3" />
+    <button class="w-full bg-amber-400 text-zinc-950 py-3 rounded-xl font-medium">Wyślij</button>
+  </form>
 </section>
 
-<section id="rezerwacja">
-  <div class="contact-box">
-    <div>
-      <p class="eyebrow">Kontakt &amp; Rezerwacja</p>
-      <h2>Sprawdźmy wolny termin</h2>
-      <p style="color:var(--muted);margin:12px 0 22px;font-size:15px">Napisz kilka słów o sesji — odpowiem w ciągu 24 godzin z propozycją terminów i moodboardem.</p>
-      <p style="font-size:14px;margin-bottom:8px">📍 <b>Studio:</b> ul. Inżynierska 4, Warszawa (Praga)</p>
-      <p style="font-size:14px;margin-bottom:8px">✉️ <b>E-mail:</b> hej@lensstudio.pl</p>
-      <p style="font-size:14px">📸 <b>Instagram:</b> @lens.studio.waw</p>
-    </div>
-
-    <form class="cform" id="bookForm">
-      <input type="text" required placeholder="Twoje imię" />
-      <input type="email" required placeholder="Adres e-mail" />
-      <select id="packSelect" class="full">
-        <option>Sesja portretowa (550 zł)</option>
-        <option>Reportaż eventowy (1 400 zł)</option>
-        <option>Sesja produktowa (950 zł)</option>
-        <option>Inny projekt / wycena indywidualna</option>
-      </select>
-      <input type="date" class="full" required />
-      <textarea class="full" rows="4" required placeholder="Opisz krótko, jakich zdjęć potrzebujesz…"></textarea>
-      <button type="submit" class="btn full">Wyślij zapytanie o termin</button>
-    </form>
-  </div>
-</section>
-
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" id="lbClose" aria-label="Zamknij">✕</button>
-  <div class="lb-inner">
-    <img id="lbImg" src="" alt="" />
-    <div class="lb-meta">
-      <div><b id="lbTitle"></b><br /><span id="lbExif"></span></div>
-      <span class="shot-tag" id="lbCat"></span>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<footer>
-  © 2026 Lens Studio — projekt demonstracyjny w portfolio Adriana Pietrygi · HTML / CSS / JavaScript
-</footer>
-
-<script>
-  const shots = [
-    {
-      title: "Złota godzina na dachu",
-      cat: "portret",
-      exif: "Sony A7R V · 85mm f/1.4 · ISO 160 · 1/1250s",
-      img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Festiwal Open Stage — finał",
-      cat: "reportaż",
-      exif: "Sony A7R V · 35mm f/1.4 · ISO 1600 · 1/400s",
-      img: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Portret studyjny low-key",
-      cat: "portret",
-      exif: "Sony A7R V · 85mm f/2.0 · ISO 100 · Profoto B10X",
-      img: "https://images.unsplash.com/photo-1587987746776-302404b98970?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Metropolia po zmroku",
-      cat: "reportaż",
-      exif: "Leica M6 · 35mm f/2 · Cinestill 800T",
-      img: "https://images.unsplash.com/photo-1502899576159-f224dc2349fa?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Kampania zegarków — seria minimalistyczna",
-      cat: "produkt",
-      exif: "Sony A7R V · 90mm Macro · f/8 · ISO 100",
-      img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Naturalne światło w oranżerii",
-      cat: "portret",
-      exif: "Sony A7R V · 50mm f/1.4 · ISO 200 · 1/800s",
-      img: "https://images.unsplash.com/photo-1562615508-df51e67ddb69?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Audio Editorial — studyjne brzmienie",
-      cat: "produkt",
-      exif: "Sony A7R V · 50mm f/5.6 · 2× softbox",
-      img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "W świetle okna — portret autorski",
-      cat: "portret",
-      exif: "Sony A7R V · 35mm f/1.8 · ISO 320",
-      img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80"
-    },
-    {
-      title: "Rzemiosło — skóra i mosiądz",
-      cat: "produkt",
-      exif: "Sony A7R V · 50mm f/4 · światło boczne",
-      img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"
-    },
-  ];
-
-  const grid = document.getElementById("grid");
-  const lb = document.getElementById("lightbox");
-
-  function render(filter = "all") {
-    grid.innerHTML = "";
-    shots
-      .filter(s => filter === "all" || s.cat === filter)
-      .forEach(s => {
-        const el = document.createElement("div");
-        el.className = "shot";
-        el.innerHTML = `
-          <img src="${s.img}" alt="${s.title}" loading="lazy" />
-          <div class="shot-cap">
-            <div><b>${s.title}</b><small>${s.exif}</small></div>
-            <span class="shot-tag">${s.cat}</span>
-          </div>`;
-        el.addEventListener("click", () => openLb(s));
-        grid.appendChild(el);
-      });
-  }
-
-  function openLb(s) {
-    document.getElementById("lbImg").src = s.img;
-    document.getElementById("lbTitle").textContent = s.title;
-    document.getElementById("lbExif").textContent = s.exif;
-    document.getElementById("lbCat").textContent = s.cat;
-    lb.classList.add("open");
-  }
-  function closeLb() { lb.classList.remove("open"); }
-  document.getElementById("lbClose").addEventListener("click", closeLb);
-  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
-
-  document.getElementById("filters").addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    document.querySelectorAll("#filters button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on");
-    render(b.dataset.f);
-  });
-
-  document.querySelectorAll(".pick-pack").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.getElementById("packSelect").value = btn.dataset.pack;
-      document.getElementById("rezerwacja").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  document.getElementById("bookForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const t = document.getElementById("toast");
-    t.textContent = "Zapytanie wysłane! Odezwę się w ciągu 24h 📸";
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2600);
-    e.target.reset();
-  });
-
-  render();
-</script>
+<footer class="border-t border-zinc-800 text-center text-zinc-500 text-sm py-10">© 2026 Lens Studio · Portfolio</footer>
 </body>
 </html>
